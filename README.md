@@ -33,7 +33,8 @@ sudo tar --no-same-owner --no-overwrite-dir -xzf CMTK-3.3.2-Linux-x86_64.tar.gz 
 cmtk registration --version   # prints 3.3.2
 ```
 
-Run a tool as `cmtk <tool> [options]` (for example `cmtk registration --help`).
+Run a tool as `cmtk <tool> [options]`. The wrapper shows `--help` through `man`,
+so install `man-db` if your system lacks it.
 
 ### Building from source
 
@@ -56,7 +57,9 @@ C++17 mode the build stops in `libs/IO` with `reference to 'byte' is ambiguous`.
 Without installing, the tools are in `core/build/bin` (for example
 `bin/registration --version`). Optional libraries such as FFTW
 (`libfftw3-dev`) are picked up by CMake when installed; otherwise CMake prints a
-warning and builds without them.
+warning and builds without them. Without FFTW the phantom tools
+`detect_adni_phantom` and `detect_spheres_matched_filter` are not built, so
+install `libfftw3-dev` before running `cmake` if you need them.
 
 ## Getting Help
 
