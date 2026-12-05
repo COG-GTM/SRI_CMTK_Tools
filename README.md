@@ -23,6 +23,7 @@ expects its tools in `/usr/local/lib/cmtk/bin`, so extract it at `/`. The tools
 also need the FFTW runtime library. On Ubuntu 24.04:
 
 ```bash
+sudo apt-get update
 sudo apt-get install -y curl libfftw3-double3
 curl -fL -o CMTK-3.3.2-Linux-x86_64.tar.gz \
   "https://www.nitrc.org/frs/download.php/13194/CMTK-3.3.2-Linux-x86_64.tar.gz/?i_agree=1&download_now=1"
@@ -37,6 +38,7 @@ Run a tool as `cmtk <tool> [options]` (for example `cmtk registration --help`).
 Prerequisites: a C++ compiler, CMake and git. On Ubuntu 24.04:
 
 ```bash
+sudo apt-get update
 sudo apt-get install -y build-essential cmake git
 git clone https://github.com/COG-GTM/SRI_CMTK_Tools.git
 cd SRI_CMTK_Tools/core
