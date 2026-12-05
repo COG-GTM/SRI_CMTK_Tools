@@ -20,14 +20,16 @@ The newest Linux binary on NITRC is CMTK 3.3.2 (this repository is 3.4.0). The
 download page asks you to accept the license; the URL below includes that
 acceptance. The tarball holds a `usr/local/` tree, and the `cmtk` wrapper
 expects its tools in `/usr/local/lib/cmtk/bin`, so extract it at `/`. The tools
-also need the FFTW runtime library. On Ubuntu 24.04:
+also need the FFTW runtime library. `--no-same-owner --no-overwrite-dir` keeps
+existing system directories such as `/usr/local/bin` owned by root (the archive
+records a non-root owner). On Ubuntu 24.04:
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y curl libfftw3-double3
 curl -fL -o CMTK-3.3.2-Linux-x86_64.tar.gz \
   "https://www.nitrc.org/frs/download.php/13194/CMTK-3.3.2-Linux-x86_64.tar.gz/?i_agree=1&download_now=1"
-sudo tar xzf CMTK-3.3.2-Linux-x86_64.tar.gz -C /
+sudo tar --no-same-owner --no-overwrite-dir -xzf CMTK-3.3.2-Linux-x86_64.tar.gz -C /
 cmtk registration --version   # prints 3.3.2
 ```
 
